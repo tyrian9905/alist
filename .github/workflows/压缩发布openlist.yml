@@ -21,10 +21,8 @@ jobs:
       - name: 检查更新
         id: getversion
         run: |
-          #ver=`curl https://api.github.com/repos/OpenListTeam/OpenList/releases/latest | jq -r '.tag_name'`
-          #cver=`curl https://api.github.com/repos/${{ github.repository }}/releases/latest | jq -r '.tag_name'`
-          ver='v4.2.7'
-          cver='v4.2.7'
+          ver=`curl https://api.github.com/repos/OpenListTeam/OpenList/releases/latest | jq -r '.tag_name'`
+          cver=`curl https://api.github.com/repos/${{ github.repository }}/releases/latest | jq -r '.tag_name'`
           echo "ver=${ver}"
           echo "ver=${ver}" >> $GITHUB_OUTPUT
           echo "cver=${cver}" >> $GITHUB_OUTPUT
@@ -62,8 +60,8 @@ jobs:
           nameserver 8.8.8.8 
           nameserver 4.4.4.4
           EOF
-          #curl -k -f -L -o "/opt/st/openlist.tar.gz" "https://github.com/OpenListTeam/OpenList/releases/download/$tag/openlist-linux-musleabi-armv5l.tar.gz" 
-          curl -k -f -L -o "/opt/st/openlist.tar.gz" "https://github.com/OpenListTeam/OpenList/releases/download/v4.2.7/openlist-linux-musleabihf-armv5l.tar.gz" 
+          curl -k -f -L -o "/opt/st/openlist.tar.gz" "https://github.com/OpenListTeam/OpenList/releases/download/$tag/openlist-linux-musleabi-armv5l.tar.gz" 
+          #curl -k -f -L -o "/opt/st/openlist.tar.gz" "https://github.com/OpenListTeam/OpenList/releases/download/v4.2.7/openlist-linux-musleabihf-armv5l.tar.gz" 
           tar -xzvf /opt/st/openlist.tar.gz -C /opt/st
           rm -f "/opt/st/*.tar.gz"
           upx --lzma --best openlist
