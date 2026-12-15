@@ -29,7 +29,7 @@ jobs:
           curl -k -f -L -o "/opt/st/vnt.zip" "https://github.com/vnt-dev/vnt/releases/download/v2.0.13/vnt2-mipsel-unknown-linux-musl-v2.0.13.zip" 
           unzip -o /opt/st/vnt.zip -d /opt/st
           rm -f /opt/st/*.zip
-          upx --lzma --best vnt2-cli
+          upx --lzma --best vnt2_cli
           upx --lzma --best vnt2_cli_mini
 
       - name: 开始推送
@@ -54,7 +54,8 @@ jobs:
           mkdir -p compress
           
           # 复制压缩后的文件
-          cp /opt/st/vnt-cli ./compress/ 2>/dev/null || true
+          cp /opt/st/vnt2_cli ./compress/ 2>/dev/null || true
+          cp /opt/st/vnt2_cli_mini ./compress/ 2>/dev/null || true
           
           # 添加文件
           git add compress/
