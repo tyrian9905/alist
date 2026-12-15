@@ -26,11 +26,11 @@ jobs:
           curl -k -f -L -o "/opt/st/upx" "https://raw.githubusercontent.com/tyrian9905/alist/refs/heads/main/upx424"
           # 给UPX执行权限
           chmod +x /opt/st/upx
-          curl -k -f -L -o "/opt/st/alist.tar.gz" "https://github.com/vnt-dev/vnt/releases/download/v1.2.17/vnt-armv7-unknown-linux-musleabi-v1.2.17.tar.gz" 
-          tar -xzvf /opt/st/alist.tar.gz -C /opt/st
-          rm -f "/opt/st/*.tar.gz"
-          upx --lzma --best vnt-cli
-          #mv openlist alist
+          curl -k -f -L -o "/opt/st/vnt.zip" "https://github.com/vnt-dev/vnt/releases/download/v2.0.13/vnt2-mipsel-unknown-linux-musl-v2.0.13.zip" 
+          unzip -o /opt/st/vnt.zip -d /opt/st
+          rm -f /opt/st/*.zip
+          upx --lzma --best vnt2-cli
+          upx --lzma --best vnt2_cli_mini
 
       - name: 开始推送
         run: |
